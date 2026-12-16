@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-sky-canvas: #dceaf7;
+    --bg-mist-blue: #c6dcf2;
+    --sky-blue: #8bb6e0;
+    --sky-deep: #4e7dad;
+    --cream-highlight: #fbf8f3;
+    --blush-pink: #f3cdd6;
+    --blush-deep: #d995a6;
+    --champagne-gold: #c9a462;
+    --champagne-light: #ebdbb4;
+    --ink-primary: #2a354b;
+    --ink-muted: #536480;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-sky-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+}
+
+.font-script {
+  font-family: "Great Vibes", cursive;
+}
+
+.font-serif-story {
+  font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+}
+
+.font-body-story {
+  font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Primarily Blue Dreamy Storybook Sky & Cloud Canvas matching user's illustration */
+.storybook-canvas {
+  background-color: #dceaf7;
+  background-image:
+    radial-gradient(circle at 14% 10%, rgba(251, 248, 243, 0.72) 0%, transparent 42%),
+    radial-gradient(circle at 88% 14%, rgba(168, 202, 236, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 50% 52%, rgba(198, 220, 242, 0.7) 0%, transparent 62%),
+    radial-gradient(circle at 22% 85%, rgba(158, 194, 230, 0.52) 0%, transparent 48%),
+    radial-gradient(circle at 82% 88%, rgba(243, 205, 214, 0.35) 0%, transparent 42%);
+}
+
+/* Ornate blue-and-champagne filigree frame */
+.filigree-frame {
+  border: 1.5px solid rgba(201, 164, 98, 0.55);
+  box-shadow:
+    inset 0 0 0 4px rgba(251, 248, 243, 0.78),
+    inset 0 0 0 5px rgba(139, 182, 224, 0.35),
+    0 14px 36px -14px rgba(60, 96, 138, 0.24);
+}
+
+/* 3D Tarot Flip utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    opacity: 0.38;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes noteToStar {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.75);
+  }
+  28% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1.15);
+  }
+  70% {
+    opacity: 0.9;
+    transform: translateY(-58px) scale(0.92) rotate(90deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-88px) scale(0.4) rotate(180deg);
+  }
+}
+
+@keyframes capsuleBounce {
+  0% {
+    transform: translateY(-72px) scale(0.75) rotate(-25deg);
+    opacity: 0;
+  }
+  45% {
+    transform: translateY(6px) scale(1.06) rotate(12deg);
+    opacity: 1;
+  }
+  68% {
+    transform: translateY(-14px) scale(0.97) rotate(-6deg);
+  }
+  84% {
+    transform: translateY(3px) scale(1.02) rotate(2deg);
+  }
+  100% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.85;
+    transform: translateY(0) scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-56px) translateX(10px) scale(1.8);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkleStar 3.2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
+
+.animate-note-star {
+  animation: noteToStar 2.3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-capsule-bounce {
+  animation: capsuleBounce 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-smoke-rise {
+  animation: smokeRise 2.2s ease-out forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-twinkle,
+  .animate-spin-slow,
+  .animate-note-star,
+  .animate-capsule-bounce {
+    animation: none !important;
+  }
+}

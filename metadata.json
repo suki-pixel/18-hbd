@@ -1,0 +1,6 @@
+{
+  "name": "A Little Universe for Your 18th Birthday",
+  "description": "18歲生日星球互動式童話網站 — 星球邀請函、星際扭蛋研究所、命運占卜室、月亮蛋糕屋與最後一封信。",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
